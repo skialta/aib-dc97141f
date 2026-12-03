@@ -23,7 +23,7 @@ label.done input{width:18px;height:18px}.star{border-color:#e6b450}.start{backgr
 #xsync button{padding:6px 10px;border-radius:8px;border:1px solid var(--b);background:var(--card);color:var(--fg);font-size:13px;cursor:pointer}
 .disc{border-top:2px dashed #6b5bd6;margin-top:32px;padding-top:4px}.disc h2,.disc h3{color:#a99bff}.disc .card{border-color:#3d3570}</style></head><body>
 <header><div class="wrap" style="padding-bottom:0"><h1>🧠 AI Deep-Dive Queue</h1>
-<div class="row"><div style="flex:1"><div class="bar"><i id="pb"></i></div></div><span id="pc" class="small">0/94 done</span></div>
+<div class="row"><div style="flex:1"><div class="bar"><i id="pb"></i></div></div><span id="pc" class="small">0/96 done</span></div>
 <div class="row js"><input type="search" id="q" placeholder="Search posts, authors, summaries…"><label class="done"><input type="checkbox" id="hide">Hide done</label></div>
 <div class="row js" id="chips"><button class="chip on" data-c="all">All</button><button class="chip" data-c="agents">Agent workflows &amp; Grok Bot playbooks</button><button class="chip" data-c="models">New models &amp; research</button><button class="chip" data-c="safety">AI safety, science &amp; the big picture</button><button class="chip" data-c="infra">Compute &amp; infrastructure</button><button class="chip" data-c="build">Learning to build with AI</button><button class="chip" data-c="discover">🔭 Discover</button></div>
 <div class="row js" id="xsync"></div></div></header>
@@ -1206,7 +1206,80 @@ Amazing work by the team, combining the best of our research in general world mo
 <ul><li><a href="https://x.com/Scobleizer/status/2092033614745878918" target="_blank" rel="noopener">Open the post on X</a></li><li><a href="https://x.com/kotoba_tech/status/2091942422930710886" target="_blank" rel="noopener">Kotoba demo post</a></li></ul>
 <details><summary>Original post text</summary><pre>Real time. 
 
-I have a feeling this will be a trend soon. https://t.co/d4ecV9YFjH</pre></details></div></section><section data-c="safety"><h2>AI safety, science &amp; the big picture (16)</h2><div class="card star" data-id="2126472666718613584" data-c="safety">
+I have a feeling this will be a trend soon. https://t.co/d4ecV9YFjH</pre></details></div></section><section data-c="safety"><h2>AI safety, science &amp; the big picture (17)</h2><div class="card" data-id="2128370971622986200" data-c="safety">
+<div class="meta"><span><b>Vadim</b> <a href="https://x.com/VadimStrizheus" target="_blank">@VadimStrizheus</a> · 2026-12-03</span>
+<label class="done js"><input type="checkbox" class="dn">Done</label></div>
+<div class="sum">Vadim Strizheus (@VadimStrizheus) quote-posted Elon Musk (&#x27;Very important to upgrade your cryptography. Older protocols are no longer secure.&#x27;) with a long list of everything that rests on today&#x27;s public-key crypto: HTTPS, SSH, banking, Apple Pay, Bitcoin, passkeys, code signing, software updates, power grids and more. The trigger is real: on Dec 2, 2026 the NSA told national security system owners to &#x27;immediately accelerate&#x27; the move to post-quantum cryptography, saying &#x27;Frontier SI companies&#x27; had responsibly disclosed &#x27;recent discoveries that impact the security of some cryptographic systems currently in use.&#x27; A same-day NSA/CISA/ONCD joint statement said the advances &#x27;do not present an immediate and widespread threat,&#x27; and Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed moving to NIST&#x27;s post-quantum standards as soon as possible. No company, algorithm or technical detail has been named.</div><div class="why"><b>Why dive in:</b> This is the official follow-up to the AI-cracks-RSA rumors already on this page (Nov 28): a US agency now says AI labs found something that weakens some crypto in use, while declining to say what. Read the NSA release and advisory for what actually changed (inventory crypto, move to CNSA 2.0 / ML-KEM-1024 and ML-DSA-87, RSA-3072 as a stopgap), then The Record and CSO for the calmer joint statement, the industry response, and the open question of whether this ties to Anthropic&#x27;s recent lattice-cryptography research. Vadim&#x27;s list is hype in tone, but it&#x27;s a good map of what a real break would touch.</div>
+<ul><li><a href="https://x.com/VadimStrizheus/status/2128370971622986200" target="_blank" rel="noopener">Open the post on X</a></li><li><a href="https://x.com/elonmusk/status/2128358091607642482" target="_blank" rel="noopener">Elon Musk&#x27;s quoted post</a></li><li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA press release (Dec 2, 2026): immediate transition to post-quantum crypto</a></li><li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" target="_blank" rel="noopener">The Record: AI firms disclosed &#x27;recent discoveries&#x27; on cryptography (with joint statement and tech-company response)</a></li><li><a href="https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html" target="_blank" rel="noopener">CSO Online: NSA urges immediate post-quantum shift after AI labs report breakthroughs</a></li><li><a href="https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/" target="_blank" rel="noopener">Breaking Defense: NSA urges &#x27;immediate&#x27; shift to post-quantum encryption</a></li></ul>
+<details><summary>Original post text</summary><pre>the internet is cooked:
+
+&gt; HTTPS
+&gt; SSL certificates
+&gt; TLS
+&gt; SSH keys
+&gt; VPNs
+&gt; Online banking
+&gt; Credit cards
+&gt; Apple Pay
+&gt; Google Pay
+&gt; PayPal
+&gt; Venmo
+&gt; Zelle
+&gt; Cash App
+&gt; Stripe
+&gt; Wire transfers
+&gt; SWIFT
+&gt; Stock trading
+&gt; Robinhood
+&gt; Coinbase
+&gt; Bitcoin
+&gt; Ethereum
+&gt; Solana
+&gt; Crypto wallets
+&gt; Hardware wallets
+&gt; Stablecoins
+&gt; Smart contracts
+&gt; Passkeys
+&gt; Sign in with Google
+&gt; Sign in with Apple
+&gt; SSO
+&gt; Okta
+&gt; JWT tokens
+&gt; Gmail
+&gt; Outlook
+&gt; PGP
+&gt; Telegram
+&gt; Slack
+&gt; Discord
+&gt; Zoom
+&gt; DocuSign
+&gt; E-signatures
+&gt; Code signing
+&gt; Software updates
+&gt; Windows Update
+&gt; App Store
+&gt; GitHub
+&gt; npm packages
+&gt; Docker images
+&gt; Secure boot
+&gt; TPM chips
+&gt; DNSSEC
+&gt; AWS
+&gt; Google Cloud
+&gt; Azure
+&gt; Wi-Fi
+&gt; Bluetooth pairing
+&gt; Smart locks
+&gt; Tesla keys
+&gt; Ring cameras
+&gt; Smart meters
+&gt; E-passports
+&gt; Digital IDs
+&gt; Medical records
+&gt; Tax returns
+&gt; Hospital systems
+&gt; Power grids
+&gt; Military comms</pre></details></div><div class="card star" data-id="2126472666718613584" data-c="safety">
 <div class="meta"><span>⭐ <b>Franz Bruckhoff</b> <a href="https://x.com/franzbruckhoff" target="_blank">@franzbruckhoff</a> · 2026-11-28</span>
 <label class="done js"><input type="checkbox" class="dn">Done</label></div>
 <div class="sum">Franz Bruckhoff quotes a viral post claiming a frontier AI lab has secretly cracked 2048-bit RSA, then lists 10 &#x27;just in case&#x27; steps: switch SSH keys to Ed25519, prefer TLS 1.3 with ECDSA certificates, use Signal, move to hybrid post-quantum key exchange (X25519 + ML-KEM), and treat RSA-signed updates and tokens as untrusted. He notes Bitcoin, AES-encrypted disks and Signal/WhatsApp messages don&#x27;t rely on RSA. What&#x27;s actually known as of Nov 30: no lab has published or demonstrated an RSA-2048 break. Scott Aaronson wrote on Nov 25 that he&#x27;s &#x27;virtually certain&#x27; labs are sitting on cryptography &#x27;bombshells&#x27;, then clarified that the result he knows about wouldn&#x27;t endanger deployed systems. 21 top cryptographers (Dan Boneh, Matthew Green, Yael Tauman Kalai, Vinod Vaikuntanathan and others) formed the Cryptography Incident Review Group, with a statement expected around Nov 30. New Scientist reports the news is likely a theoretical result about lattices, the math behind post-quantum encryption like ML-KEM, and not a practical attack on RSA. Kalai says Anthropic made &#x27;a very interesting advancement&#x27; that isn&#x27;t relevant to the parameters used today.</div><div class="why"><b>Why dive in:</b> This is the biggest AI-and-security story of the week, and the hype is running far ahead of the evidence. Read New Scientist and CoinDesk for what&#x27;s confirmed, then the OnchainBeat explainer on where AI-assisted factoring really stands (Claude factored RSA-896, Devin agents RSA-260, both far short of 2048). The irony to notice: the rumored weak spot is lattice crypto, the very post-quantum ML-KEM the list tells you to switch to. Most of the checklist is still good hygiene (Ed25519, TLS 1.3), so you don&#x27;t need to panic. Watch for the CIRG statement and any lab paper this week.</div>
@@ -1528,7 +1601,12 @@ And alas, most won’t update their priors on Hillary https://t.co/44vuOdzoN7</p
 <ul><li><a href="https://x.com/shaunmmaguire/status/2094110410987474967" target="_blank" rel="noopener">Open the post on X</a></li><li><a href="https://x.com/GavinSBaker/status/2094081116164460995" target="_blank" rel="noopener">Gavin Baker&#x27;s full post</a></li></ul>
 <details><summary>Original post text</summary><pre>Much of the data center conversation has lacked nuance
 
-Fantastic post from @GavinSBaker https://t.co/fECsdtoTSa</pre></details></div></section><section data-c="build"><h2>Learning to build with AI (10)</h2><div class="card" data-id="2127469515252588785" data-c="build">
+Fantastic post from @GavinSBaker https://t.co/fECsdtoTSa</pre></details></div></section><section data-c="build"><h2>Learning to build with AI (11)</h2><div class="card" data-id="2127946016985080143" data-c="build">
+<div class="meta"><span><b>Spencer</b> <a href="https://x.com/scotsrule08" target="_blank">@scotsrule08</a> · 2026-12-02</span>
+<label class="done js"><input type="checkbox" class="dn">Done</label></div>
+<div class="sum">Jason Calacanis asked whether anyone had figured out how to make an iPhone answer to &#x27;hello Grok&#x27;, &#x27;hello Claude&#x27; or &#x27;hello Gemini&#x27;. @scotsrule08 replied with a 2-minute screen recording that does it without Siri or the Action Button. In the Shortcuts app he makes a shortcut called &#x27;Hey Bot&#x27; with one action, &#x27;Start a voice chat with Bot&#x27;, from his AI app, and picks which of his bots to open. Then in Settings &gt; Accessibility &gt; Vocal Shortcuts he turns the feature on, adds that shortcut, types the custom phrase &#x27;Hey Bot&#x27; and says it three times so the phone learns it. Saying the phrase then opens the bot&#x27;s voice chat hands-free. His Shortcuts library also shows &#x27;Hey Claude&#x27;, &#x27;Hey Grok&#x27; and &#x27;Hey Grok Bot&#x27; versions, and the video opens with a &#x27;Hey Grok&#x27; demo.</div><div class="why"><b>Why dive in:</b> It&#x27;s a 5-minute setup that gives you a custom wake word for any AI assistant whose app exposes a Shortcuts action, so you can talk to Grok, Claude or your own bots the way you&#x27;d talk to Siri. Watch the video for the exact taps, then use Apple&#x27;s Vocal Shortcuts guide to set one up. It works for any shortcut, so you could also chain a voice phrase into a multi-step AI workflow.</div>
+<ul><li><a href="https://x.com/scotsrule08/status/2127946016985080143" target="_blank" rel="noopener">Open the post on X</a></li><li><a href="https://x.com/Jason/status/2127935635629674935" target="_blank" rel="noopener">Jason&#x27;s question that started the thread</a></li><li><a href="https://support.apple.com/guide/iphone/use-vocal-shortcuts-iph7f242ea2c/ios" target="_blank" rel="noopener">Apple Support: Use Vocal Shortcuts on iPhone</a></li></ul>
+<details><summary>Original post text</summary><pre>@Jason Here you go https://t.co/xjfvtrtntr</pre></details></div><div class="card" data-id="2127469515252588785" data-c="build">
 <div class="meta"><span><b>Nyxera</b> <a href="https://x.com/Nyxera0x" target="_blank">@Nyxera0x</a> · 2026-11-30</span>
 <label class="done js"><input type="checkbox" class="dn">Done</label></div>
 <div class="sum">Nyxera (@Nyxera0x) packed an anatomy workflow into one free Claude Code skill (/anatomy): name a body part or exercise and it draws it cut open like a museum specimen, animates it, and measures it. The demo is an eyeball with the muscles that pull it left, right, up and down. His companion X article, &#x27;How I Turn Any Exercise Into an Anatomy Page You Can Play With&#x27;, explains the pipeline. An image model draws the start pose, then the end pose as an edit of it. A video model moves between them using start, middle and end frames. Claude Code then tracks two bones frame by frame and reads the joint angle, the muscle&#x27;s lever and how far it shortens straight off the pixels. Each movement becomes a 30-second 1080x1350 film with sound plus an interactive page (drag the joint, click a muscle) that works on a phone. He ran it on Opus 5.5 and puts the cost at about $3 per movement ($0.25 per 4K image, $2.35 per 10-second clip).</div><div class="why"><b>Why dive in:</b> It&#x27;s a strong example of the &#x27;interactive explainer page&#x27; trend applied to real learning, and the article is an unusually honest build log. It lists the failures and fixes: without a reference image the model drew an arm as a leg, crops are free while new generations aren&#x27;t, and making the end pose an edit keeps the video from morphing one arm into another. Read the article for every prompt and his 3 rules for picking a movement that films well. The same recipe would work for any physical thing you want to understand by moving it.</div>
@@ -1808,7 +1886,7 @@ ChatGPT transformed my laptop into a free streaming center.  Here are 7 prompts 
 <div class="sum">Points to a 45-minute session where SpaceXAI&#x27;s Peng Zheng and Lauren Tan show how they use Grok Bot to build Grok Bot across design, engineering, user feedback and bot management.</div><div class="why"><b>Why dive in:</b> The internal playbook behind the guides you saved. The framing is hypey, but the linked session is the real substance.</div>
 <ul><li><a href="https://x.com/0xGenAi/status/2105372581725356099" target="_blank" rel="noopener">Open the post on X</a></li></ul>
 </div><h3>Accounts worth following</h3><ul><li><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto</a> (Lauren Tan): Builds Grok Bot at SpaceXAI (ex-Cursor, React compiler); the most practical agent-workflow posts on X. ~188K followers.</li><li><a href="https://x.com/hardmaru" target="_blank" rel="noopener">@hardmaru</a> (hardmaru): Sakana AI co-founder and CEO; shares serious research (self-improvement, evolutionary methods). ~441K followers.</li><li><a href="https://x.com/ArtificialAnlys" target="_blank" rel="noopener">@ArtificialAnlys</a> (Artificial Analysis): Independent benchmarks and price comparisons for every new model; a fast way to cut through launch hype. ~159K followers.</li><li><a href="https://x.com/OfficialLoganK" target="_blank" rel="noopener">@OfficialLoganK</a> (Logan Kilpatrick): Leads Gemini API / AI Studio at Google; first to post Gemini launches. ~379K followers.</li><li><a href="https://x.com/bot" target="_blank" rel="noopener">@bot</a> (Grok Bot): The official Grok Bot account: weekly use-case roundups, workshops and launches (it&#x27;s the source of several of your bookmarks). ~391K followers.</li></ul></section></div>
-<p class="small">Built from your 100 most recent X bookmarks, filtered to AI, plus a Discover section (94 items). Done is saved in this browser. On ai.gregw.org, checking Done also removes the post from your X bookmarks, and unchecking puts it back.</p></main>
+<p class="small">Built from your 100 most recent X bookmarks, filtered to AI, plus a Discover section (96 items). Done is saved in this browser. On ai.gregw.org, checking Done also removes the post from your X bookmarks, and unchecking puts it back.</p></main>
 <script>
 (function(){try{
 var K='greg-ai-done-v1',CK='greg-ai-sync-code-v1',mem={},done={};
@@ -1817,7 +1895,7 @@ function save(){try{window.localStorage.setItem(K,JSON.stringify(done))}catch(e)
 function getCode(){try{return window.localStorage.getItem(CK)||''}catch(e){return ''}}
 function setCode(v){try{if(v)window.localStorage.setItem(CK,v);else window.localStorage.removeItem(CK)}catch(e){}}
 done=load();document.documentElement.className+=' hasjs';
-var cards=[].slice.call(document.querySelectorAll('.card')),cl='all',T=94;
+var cards=[].slice.call(document.querySelectorAll('.card')),cl='all',T=96;
 var canX=location.hostname==='ai.gregw.org';
 var xbox=document.getElementById('xsync');
 function xmsg(t){if(xbox)xbox.setAttribute('data-msg',t||'')}
