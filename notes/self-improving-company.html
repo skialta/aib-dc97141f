@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Notes: Building a recursively self-improving company (Tom Blomfield)</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--fg:#1c1915;--mut:#6a6358;--line:#e6e1d6;--acc:#1d4ed8}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,system-ui,Segoe UI,Roboto,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:22px 18px 70px}
+a{color:var(--acc)}
+h1{font-size:1.5rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin:1.8em 0 .5em;border-top:1px solid var(--line);padding-top:.8em}
+h3{font-size:1rem;margin:1.2em 0 .3em}
+.small,.nav{font-size:13px;color:var(--mut)}
+.inf{color:#7c2d12;font-weight:600}
+ol,ul{padding-left:1.3em}li{margin:.35em 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px 10px}
+</style>
+</head>
+<body>
+<main>
+<p class="nav"><a href="../">← AI bookmarks</a></p>
+<h1>Building a recursively self-improving company: notes on the Tom Blomfield talk</h1>
+<p class="small">Source: YC talk, "How to Build a Self-Improving Company with AI", by YC general partner and Monzo co-founder Tom Blomfield (posted May 21, 2026). <a href="https://www.ycombinator.com/library/Qf-how-to-build-a-self-improving-company-with-ai">YC Startup Library</a> · <a href="https://www.youtube.com/watch?v=X_JsIHUfUjc">YouTube</a>. Everything below is from the talk's captions unless marked <span class="inf">[inferred]</span>, which means it is my own suggestion for applying the idea.</p>
+
+<h2>The core idea</h2>
+<p>Blomfield says the common view of AI as a copilot that makes people 20% more productive is "a broken way of thinking": it is "taking the old way of working and adding like a more powerful engine onto it." Instead, "you can reimagine what a company is as a set of recursive self-improving AI loops." When that works, "the company starts to self-improve even when you're sleeping." He contrasts this with companies organized "like a Roman legion," where people carry information up and down a hierarchy.</p>
+
+<h2>The five parts of a loop</h2>
+<ol>
+<li><b>Sensor layer.</b> "A fancy word" for getting information from the outside world: customer emails, support tickets, code changes, subscription cancellations, product telemetry.</li>
+<li><b>Policy (decision) layer.</b> Rules about what the system can do, what it has to ask a human's permission for, and what it must log.</li>
+<li><b>Tool layer.</b> Deterministic APIs the AI can call, such as querying a database or looking at a calendar. He ties this to "Garry's skills and code."</li>
+<li><b>Quality gate.</b> Evaluations, deterministic checks, safety filters, and human review for high-risk things.</li>
+<li><b>Learning mechanism.</b> "Your system interacts with the real world, picks up where it doesn't work, and loops back into the top again."</li>
+</ol>
+<p>If every step runs with minimal human intervention, "your system gets better and better and better."</p>
+
+<h2>Examples he gives</h2>
+<ul>
+<li><b>The overnight repair agent (his "aha moment").</b> YC first built an agent that queries its database, for example "when did I last have office hours with this company?" He calls that a sidekick that makes a partner "20 or 30% more effective." The change came when they added a monitoring agent that looked at every query every YC employee made and saw when it worked and when it didn't. When it didn't, it asked why, and what would have made it work: different tools, an updated skills file, a different database, a new index. It writes the code, opens a merge request, has an agent review it, and merges and deploys it overnight, so the next day's human gets a successful answer. His words: "it is the AI going through this loop to figure out how to self-improve."</li>
+<li><b>A self-optimizing product loop.</b> An agent goes through product analytics to find the part of the sales funnel with the most friction, researches best practices, sets up an A/B test, runs it for a week, picks the best version and deploys it, then does it again.</li>
+<li><b>Customer suggestions.</b> An agent acting like a chief product and chief technology officer triages suggestions, discards those that don't fit the roadmap, and writes, deploys and ships the ones that do, overnight, without a human involved.</li>
+<li><b>The living user manual.</b> YC recorded about 2,000 hours of office hours over three months. A partner had the recordings summarized and sorted into areas like fundraising, hiring and co-founder disputes, and regenerated the YC user manual, which was 5 to 10 years old. The result was a 150-page manual, updated monthly: new advice is compared with the existing manual and either incorporated or thrown away. That manual then becomes context for an agent, so you get "the combined wisdom of 16 YC partners."</li>
+</ul>
+
+<h2>Other nuances</h2>
+<ul>
+<li><b>Record everything, then shrink it.</b> "If it is recorded, it happened to the AI. If it did not get recorded, it did not happen to your intelligence." YC puts partner emails, Slack messages, DMs and office hours in its database. He also says you can't put 100,000 hours of recordings into a context window, so you have to "diarize" and synthesize them down to the important parts and give the AI "breadcrumbs."</li>
+<li><b>Artifacts that can improve.</b> "If it creates an artifact that can self-improve, it's legible. If it doesn't, you throw it away."</li>
+<li><b>Keep the data, treat software as disposable.</b> Internal dashboards and workflows can be generated on demand and regenerated later when models improve. Never throw away the data. "The business context and skills are the valuable part."</li>
+<li><b>Burn tokens, not headcount.</b> He says companies reach demo day with about five times more revenue per employee than 18 months earlier, and expects the constraint to become token usage. He calls measuring everyone's token usage "dumb and gameable," but directionally useful.</li>
+<li><b>Org structure.</b> He says "middle management is done," that everyone becomes an individual contributor, and that each piece of work needs one named responsible human, not a committee. (He notes Jack Dorsey describes three roles; he kept two.)</li>
+<li><b>Where humans still matter.</b> Humans sit "around the edge," where the intelligence meets reality: novel situations, ethical considerations, high-stakes or emotional moments, and sales conversations.</li>
+<li><b>Honesty about the state of things.</b> He says people are at the bleeding edge and he isn't sure anyone has a truly self-improving company in every function.</li>
+</ul>
+
+<h2>Playbook for Greg <span class="inf">[inferred: my application of the talk to your setup]</span></h2>
+<div class="box">
+<ol>
+<li><b>Pick one small loop and start this week: a nightly review of one bot's mistakes.</b> Candidate: the SEO bot, or whichever bot you correct most often. Keep a simple log of each task the bot did that you corrected, redid, or that failed. Each night a scheduled routine reads that log, works out why things went wrong, and proposes edits to that bot's skill file as a diff. You approve or reject in the morning. This copies YC's monitoring agent, with one difference: a person approves each change.</li>
+<li><b>Make the work recordable (the "sensor").</b> Save what each bot did and how it went: the request, the result, and your correction. Your daily routines, chat threads and git history on the Lightsail server are already a partial record. Add a short "corrections" note per bot so failures are written down instead of forgotten.</li>
+<li><b>Write the policy.</b> For each bot, write down what it may change on its own, what needs your approval, and what it must log. Suggested default: bots may propose skill edits and open pull requests, but may not merge, deploy, trade, or send anything without your approval.</li>
+<li><b>Add a quality gate.</b> Before a proposed skill edit reaches you, have a second check: a different bot or a quick test. For code (the DPA parcel map or Haynes Ranch app), run the tests or a preview deploy. For the trading bot and security auditor, keep a human check on anything that moves money or changes access.</li>
+<li><b>Close the loop and measure.</b> After you approve an edit, check the next few days: are the same mistakes still happening? Track one number per loop, such as corrections per week for that bot. If it doesn't fall, the loop isn't learning.</li>
+<li><b>Build your own "company brain."</b> Like the YC user manual, keep one short, current document per project (goals, decisions, rules, what worked) and let the bots read it. Update it from what the loops learn, monthly or when something changes. Keep the data; treat dashboards and scripts as replaceable.</li>
+<li><b>Add more loops, one at a time.</b> Once the first loop runs for two weeks without trouble, add a second, for example a weekly review of the security auditor's findings or of the product managers' change requests. Name yourself as the one responsible person for each loop.</li>
+</ol>
+</div>
+
+<h2>Cautions <span class="inf">[inferred]</span></h2>
+<ul>
+<li>YC's example lets an agent merge and deploy on its own. For a solo setup, keep approval with you until a loop has proven reliable.</li>
+<li>A loop only improves on what it can see. If failures aren't logged, there is nothing to learn from.</li>
+<li>Trading decisions and security changes are high-risk. Blomfield's own framework puts human review at the quality gate for high-risk things.</li>
+</ul>
+</main>
+</body>
+</html>
