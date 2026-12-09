@@ -1,0 +1,211 @@
+{
+ "note": "Bookmarks Greg chose to delete from the site (Dec 10, 2026). build.py drops these ids from every view, so they are never re-added even though they stay in raw.json and in the I dict. The morning routine should skip any candidate whose id is listed here. Deleting here does NOT touch X bookmarks.",
+ "ids": [
+  "2090451529530757267",
+  "2090489998382375423",
+  "2090853842552578523",
+  "2090883994883645663",
+  "2093471590767882716",
+  "2094085464022298668",
+  "2094439965371293969",
+  "2094822086376042688",
+  "2096561374667342186",
+  "2100692434586046484",
+  "2100952390145094094",
+  "2101047397040189800",
+  "2101068931876438279",
+  "2104993363170861501",
+  "2107842663500099834",
+  "2108068838101397516",
+  "2108262529571144176",
+  "2109550671813128266",
+  "2110124896089260384",
+  "2112208919359566300",
+  "2112589019380875714",
+  "2113339992001126751",
+  "2115143229712769304",
+  "2115436459847238096",
+  "2116305829381263528",
+  "2117690367634280519",
+  "2118091623947276774",
+  "2118386427998195818",
+  "2119455522696896612",
+  "2122335237476954160",
+  "2125622238481371372",
+  "2126916165532611046",
+  "2127040634234286194",
+  "2127391950211051764"
+ ],
+ "items": [
+  {
+   "id": "2127391950211051764",
+   "handle": "timchaoai",
+   "title": "Claim: 14 door-to-door reps made $410K selling AI receptionists"
+  },
+  {
+   "id": "2119455522696896612",
+   "handle": "Mahaximus_",
+   "title": "Mahax: paste this article to cut your usage in half"
+  },
+  {
+   "id": "2112208919359566300",
+   "handle": "starmexxx",
+   "title": "Claim: one Grok Bot routine replaces three $200/mo subscriptions"
+  },
+  {
+   "id": "2090883994883645663",
+   "handle": "antpalkin",
+   "title": "Six-agent 'research desk' with prompts"
+  },
+  {
+   "id": "2090451529530757267",
+   "handle": "Alaxie_Ai",
+   "title": "7 ChatGPT prompts to replace streaming subscriptions"
+  },
+  {
+   "id": "2094822086376042688",
+   "handle": "AISystems_hq",
+   "title": "List of small Claude skills that run a business"
+  },
+  {
+   "id": "2122335237476954160",
+   "handle": "JulianGoldieSEO",
+   "title": "Julian Goldie: five-bot Grok Bot SEO system"
+  },
+  {
+   "id": "2115436459847238096",
+   "handle": "bloggersarvesh",
+   "title": "Top 20 Grok Bot prompts for local SEO"
+  },
+  {
+   "id": "2094085464022298668",
+   "handle": "bloggersarvesh",
+   "title": "Growing a business with Grok Bot and SEO"
+  },
+  {
+   "id": "2109550671813128266",
+   "handle": "jerrod_lew",
+   "title": "Jerrod Lew: strongest personal agent, but usage grows fast"
+  },
+  {
+   "id": "2108068838101397516",
+   "handle": "BrianRoemmele",
+   "title": "Brian Roemmele: wish for a live dashboard for many bots"
+  },
+  {
+   "id": "2108262529571144176",
+   "handle": "nikitabier",
+   "title": "Nikita Bier's 'Hello computer' mega-prompt"
+  },
+  {
+   "id": "2107842663500099834",
+   "handle": "chribjel",
+   "title": "Grok Bot plus Cursor cloud agents boosts productivity"
+  },
+  {
+   "id": "2101068931876438279",
+   "handle": "cb_doge",
+   "title": "Jensen Huang: zero chance AI ends the world by 2030"
+  },
+  {
+   "id": "2116305829381263528",
+   "handle": "elonmusk",
+   "title": "gaut: Grok Bot is nicer because it talks like a coworker"
+  },
+  {
+   "id": "2093471590767882716",
+   "handle": "elonmusk",
+   "title": "SpaceXAI Grok Bot guides library (launch)"
+  },
+  {
+   "id": "2117690367634280519",
+   "handle": "kaivectorf",
+   "title": "beamnxw: Grok Bot Engineering harness for a one-person company"
+  },
+  {
+   "id": "2100952390145094094",
+   "handle": "chamath",
+   "title": "Chamath mocks Anthropic's wet lab"
+  },
+  {
+   "id": "2115143229712769304",
+   "handle": "kloss_xyz",
+   "title": "Matt Palmer: What's New in Grok Bot (late Oct)"
+  },
+  {
+   "id": "2112589019380875714",
+   "handle": "elonmusk",
+   "title": "Matt Palmer: What's new in Grok Bot (Oct 20)"
+  },
+  {
+   "id": "2110124896089260384",
+   "handle": "elonmusk",
+   "title": "Matt Palmer: What's new in Grok Bot (Oct 13)"
+  },
+  {
+   "id": "2090853842552578523",
+   "handle": "elonmusk",
+   "title": "Grok Bot access expands to more plans"
+  },
+  {
+   "id": "2090489998382375423",
+   "handle": "elonmusk",
+   "title": "Official Grok Bot 'ways people used it this week' roundup"
+  },
+  {
+   "id": "2104993363170861501",
+   "handle": "ajambrosino",
+   "title": "OpenAI rewrote ChatGPT web on the desktop codebase in 5 weeks"
+  },
+  {
+   "id": "2096561374667342186",
+   "handle": "higgsfield_ai",
+   "title": "Higgsfield: a model makes a kids' cartoon end to end"
+  },
+  {
+   "id": "2127040634234286194",
+   "handle": "jayypatel18",
+   "title": "'The Longest Second': a 3D film slowing one AI answer to 0.8s"
+  },
+  {
+   "id": "2125622238481371372",
+   "handle": "fluxxrider",
+   "title": "'The Last Boring Slide': a talk built with a rumored Claude model"
+  },
+  {
+   "id": "2113339992001126751",
+   "handle": "starmexxx",
+   "title": "Claude Code audit finds Mac spyware after $230K crypto theft"
+  },
+  {
+   "id": "2126916165532611046",
+   "handle": "shaunmmaguire",
+   "title": "Clinton calls orbital data centers 'crazy talk'; Maguire disagrees"
+  },
+  {
+   "id": "2118386427998195818",
+   "handle": "scarfpinkgirl",
+   "title": "Musk on AI regulation, Real Time with Bill Maher (Apr 2023)"
+  },
+  {
+   "id": "2118091623947276774",
+   "handle": "tetranow",
+   "title": "Rick Rubin interviews Chamath Palihapitiya"
+  },
+  {
+   "id": "2101047397040189800",
+   "handle": "JTLonsdale",
+   "title": "Joe Lonsdale on using AI to find fraud in public spending"
+  },
+  {
+   "id": "2100692434586046484",
+   "handle": "GerritWGong",
+   "title": "Elder Gong: AI needs a moral compass"
+  },
+  {
+   "id": "2094439965371293969",
+   "handle": "patrick_oshag",
+   "title": "Patrick O'Shaughnessy: 'wake me up when AI writes like Steinbeck'"
+  }
+ ]
+}
