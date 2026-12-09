@@ -58,6 +58,45 @@ ol,ul{padding-left:1.3em}li{margin:.35em 0}
 <li><b>Honesty about the state of things.</b> He says people are at the bleeding edge and he isn't sure anyone has a truly self-improving company in every function.</li>
 </ul>
 
+<h2 id="gstack-gbrain">Blueprint: GStack and GBrain (Garry Tan)</h2>
+<p class="small">Sources, read on Dec 9, 2026 from the cloned repos (gstack <code>main</code> f4b424a, gbrain <code>master</code> ad47a64a): <a href="https://github.com/garrytan/gstack">gstack</a> · <a href="https://github.com/garrytan/gbrain">gbrain</a> · <a href="https://github.com/garrytan/gstack/blob/main/USING_GBRAIN_WITH_GSTACK.md">Using GBrain with GStack</a> · <a href="https://github.com/garrytan/gbrain/blob/master/docs/ethos/THIN_HARNESS_FAT_SKILLS.md">Essay: Thin Harness, Fat Skills</a> · <a href="https://github.com/garrytan/gbrain/blob/master/skills/correction-pipeline/SKILL.md">Correction pipeline skill</a> · <a href="https://github.com/garrytan/gbrain/blob/master/skills/skillify/SKILL.md">Skillify skill</a> · <a href="https://github.com/garrytan/gbrain/blob/master/docs/ethos/ORIGIN.md">GBrain origin story</a>. Same labeling as above: <span class="inf">[inferred]</span> marks my own suggestions.</p>
+
+<h3>What each one is</h3>
+<ul>
+<li><b>GStack</b> is a set of markdown skill files that give a coding agent slash-command roles: <code>/office-hours</code> (pushes back on your idea and writes a design doc), <code>/review</code> (reads a diff for bugs), <code>/qa</code> (tests a site in a real browser, fixes and adds a regression test), and <code>/gstack-ship</code> (runs tests and a multi-reviewer panel, then opens a PR that shows what was checked). It is free and MIT-licensed. It runs inside Claude Code and OpenAI Codex CLI (full support, invoked with <code>$</code>); its host list says Grok Build reads the same <code>~/.claude/skills</code> folder, and for Grok Bot it says to paste a generated router into the app. It also installs a guard that warns before destructive shell commands. It publishes its own test results and says it deletes skills that lose in testing: <code>/investigate</code> and <code>/cso</code> were removed.</li>
+<li><b>GBrain</b> is a shared memory for AI agents built on plain Markdown files. Notes use <code>[[wikilinks]]</code> and frontmatter, which become typed links in a knowledge graph. Agents reach it through MCP or a command-line tool, and answers come back with citations to the pages used. The default local setup (PGLite) needs no API keys and uses keyword search plus the graph; adding an embedding or chat key turns on hybrid search or the <code>gbrain think</code> command. It can be self-hosted (macOS or Linux, Bun) or hosted at gbrain.io.</li>
+</ul>
+
+<h3>How they fit together</h3>
+<p>GStack ships a <code>/setup-gbrain</code> skill that installs GBrain, initializes it and registers it with Claude Code and Codex. After that, plans, retros, decisions and learnings from past sessions are stored where the agent can search them ("what did we decide about auth?"). GBrain can live in a local file, in Supabase/Postgres, or on a remote server shared across machines.</p>
+
+<h3>How it is structured</h3>
+<ul>
+<li><b>Skills are markdown procedures.</b> In his essay "Thin Harness, Fat Skills", Tan says a skill file "teaches the model HOW to do something. Not WHAT to do," and works "like a method call" with parameters. The harness (the program running the model) should stay thin; the value lives in the skills.</li>
+<li><b>Resolver.</b> A routing table that says which document or skill to load for which kind of task. GBrain has <code>skills/RESOLVER.md</code>, and each skill lists trigger phrases in its frontmatter.</li>
+<li><b>Latent vs deterministic.</b> Judgment steps go to the model; steps that must be exact every time (SQL, code, numbers) go to plain code.</li>
+<li><b>Diarization.</b> The model reads everything about a subject and writes one structured profile, for example comparing what a founder says with what their commits show they are building.</li>
+<li><b>Cron jobs with thin prompts.</b> GBrain's cron-scheduler skill says scheduled jobs should be one line ("Read skills/X/SKILL.md and run it"), be idempotent (safe to run twice), avoid colliding with other jobs, respect quiet hours (default 11 PM to 8 AM), and save results as dated reports.</li>
+<li><b>Nightly maintenance.</b> The origin story lists a "Nightly cron to dedup, enrich, fix citations, surface contradictions," and says Garry's production brain has "21 cron jobs running autonomously."</li>
+</ul>
+
+<h3>What a loop looks like in practice</h3>
+<ul>
+<li><b>Corrections become fixes at the source.</b> GBrain's <code>correction-pipeline</code> skill fires on phrases like "that's wrong". It says to root-cause the error instead of just noting it: search the brain, memory files, identity files and facts table, classify the error (wrong brain page, stale data, hallucination, and so on), fix the source, check whether the wrong fact spread to other pages, and report.</li>
+<li><b>Skills improve, forward only.</b> GBrain's <code>skillify</code> "meta skill" turns a task into a tested skill and, when run again, improves an existing skill. It has a 15-item checklist (eval contract, tests, resolver trigger, and more) and a "no-regression law": an edit that scores worse than the previous version on the same eval must not ship.</li>
+<li><b>Garry's rule against one-off work</b> (quoted in his essay): do a task manually the first time on 3 to 10 items, show him the output, codify it into a skill file if approved, and put it on a cron if it should run automatically. "If I have to ask you for something twice, you failed."</li>
+<li><b>Self-learning from feedback.</b> In the essay's YC Startup School example, an <code>/improve</code> skill reads post-event surveys, studies the mediocre ("OK") responses, and writes new rules back into the matching skills. He reports "OK" ratings going from 12% to 4%.</li>
+</ul>
+
+<h3>Mapping to Greg's setup <span class="inf">[inferred]</span></h3>
+<ul>
+<li><b>Copy directly: skills as the place lessons live.</b> Your Grok Bots already have skill files. Treat each correction as a candidate edit to a skill file, the way GBrain's correction pipeline fixes the source rather than the one answer.</li>
+<li><b>Copy directly: thin scheduled prompts.</b> Make each daily routine a one-liner that points at a skill file, and have it save a dated report. That makes routines easier to read and change.</li>
+<li><b>Copy directly: codify repeats.</b> If you ask a bot for the same thing twice, turn it into a skill, after trying it by hand on a few items.</li>
+<li><b>Adapt: the "brain".</b> You don't need to install GBrain to get the idea. A folder of markdown notes per project (goals, decisions, rules, lessons) on the shared Linux box, readable by every bot, covers most of it. GBrain adds search, links and citations if the notes grow large.</li>
+<li><b>Adapt: review gates.</b> GStack's review and ship steps, and GBrain's no-regression check, are quality gates. For your DPA parcel map and Haynes Ranch app, a review step plus tests before merging plays that role.</li>
+<li><b>First small step:</b> pick one bot, start a corrections log, and add a nightly routine: "Read the corrections log for [bot], find the cause of each correction, and propose edits to its skill file. Do not apply them; list them for my approval." Approve good edits in the morning. That is one small self-improving loop.</li>
+</ul>
 <h2>Playbook for Greg <span class="inf">[inferred: my application of the talk to your setup]</span></h2>
 <div class="box">
 <ol>
